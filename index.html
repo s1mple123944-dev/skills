@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Ветка навыков</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#06080e;--panel:rgba(19,24,37,.78);--panel2:rgba(28,34,52,.9);--stroke:rgba(255,255,255,.07);--stroke2:rgba(255,255,255,.12);
+--text:#eef1f8;--muted:#8a93a8;--dim:#5b6479;--gold:#ffcf5c;--ok:#40e0a0;--accent:#8b7dff;--accent2:#d26bff;
+--safe-b:env(safe-area-inset-bottom,0px);--disp:'Unbounded',system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}
+html{background:var(--bg)}
+body{color:var(--text);font:15px/1.45 'Manrope',system-ui,-apple-system,sans-serif;min-height:100vh;padding-bottom:calc(84px + var(--safe-b));overflow-x:hidden;
+background:
+radial-gradient(1200px 600px at 110% -10%,rgba(139,125,255,.18),transparent 60%),
+radial-gradient(900px 500px at -20% 30%,rgba(210,107,255,.10),transparent 60%),
+var(--bg);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;z-index:0;
+background-image:radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 80%,#fff6,transparent),radial-gradient(1px 1px at 40% 70%,#fff5,transparent),radial-gradient(1.5px 1.5px at 85% 20%,#fff7,transparent),radial-gradient(1px 1px at 10% 85%,#fff5,transparent),radial-gradient(1px 1px at 55% 15%,#fff6,transparent);
+background-size:300px 300px}
+main{position:relative;z-index:1}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:inherit}
+.disp{font-family:var(--disp);letter-spacing:-.01em}
+.muted{color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--stroke);border-radius:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.sec{margin:22px 16px 10px;display:flex;justify-content:space-between;align-items:baseline}
+.sec h3{font-family:var(--disp);font-size:15px;font-weight:700}
+.sec span{font-size:12px;color:var(--muted)}
+.view{display:none}.view.on{display:block;animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* ===== mini bar ===== */
+.mini{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:10px;padding:10px 16px;background:rgba(6,8,14,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--stroke)}
+.mini .av{width:34px;height:34px;border-radius:11px;font-size:14px}
+.mini .mid{flex:1;min-width:0}
+.mini .t{font-size:12px;font-weight:700;display:flex;justify-content:space-between}
+.mini .t span{color:var(--muted);font-weight:600}
+.xpb{height:6px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:5px}
+.xpb i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:4px;transition:width .8s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px var(--accent)}
+.flame{font-weight:800;font-size:13px;padding:6px 10px;border-radius:11px;background:rgba(255,140,60,.12);border:1px solid rgba(255,140,60,.25);color:#ffb26b;white-space:nowrap}
+.av{display:grid;place-items:center;font-family:var(--disp);font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));overflow:hidden;flex:none}
+.av img{width:100%;height:100%;object-fit:cover}
+/* ===== hero ===== */
+.hero{margin:16px 16px 0;padding:20px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(139,125,255,.35),transparent 70%);pointer-events:none}
+.hrow{display:flex;gap:16px;align-items:center;position:relative;z-index:1}
+.ringav{position:relative;width:92px;height:92px;flex:none}
+.ringav svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ringav .av{position:absolute;inset:9px;border-radius:50%;font-size:30px}
+.ringav .lvb{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);background:var(--gold);color:#241a00;font-family:var(--disp);font-weight:800;font-size:11px;padding:3px 9px;border-radius:20px;border:3px solid #141a28;white-space:nowrap}
+.hname{font-family:var(--disp);font-size:21px;font-weight:700;line-height:1.15}
+.hcls{margin-top:6px;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;background:rgba(255,207,92,.1);border:1px solid rgba(255,207,92,.3);color:var(--gold)}
+.hxp{margin-top:18px;position:relative;z-index:1}
+.hxp .row{display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+.hxp .row span{color:var(--muted)}
+.hxp .xpb{height:10px;margin-top:7px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;position:relative;z-index:1}
+.kpi{background:rgba(255,255,255,.04);border:1px solid var(--stroke);border-radius:16px;padding:10px 8px;text-align:center}
+.kpi b{display:block;font-family:var(--disp);font-size:19px;font-weight:700}
+.kpi span{font-size:11px;color:var(--muted);font-weight:600}
+/* ===== radar ===== */
+.radar{margin:0 16px;padding:10px 6px 4px;display:flex;justify-content:center}
+.radar svg{width:100%;max-width:340px;overflow:visible}
+/* ===== daily card ===== */
+.daily{margin:0 16px;padding:16px;display:flex;gap:14px;align-items:center;width:calc(100% - 32px);position:relative;overflow:hidden}
+.daily .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,rgba(64,224,160,.25),rgba(64,224,160,.05));border:1px solid rgba(64,224,160,.35);flex:none}
+.daily.done .ic{background:rgba(64,224,160,.15)}
+.daily .tt{font-weight:800}
+.daily .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.daily .go{margin-left:auto;font-size:12px;font-weight:800;padding:8px 12px;border-radius:12px;background:var(--ok);color:#03241a;white-space:nowrap}
+.daily.done .go{background:transparent;color:var(--ok);border:1px solid rgba(64,224,160,.4)}
+/* ===== quest rows ===== */
+.qrow{margin:0 16px 8px;padding:12px 14px;display:flex;gap:12px;align-items:center;width:calc(100% - 32px)}
+.qrow .qi{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;flex:none;background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.qrow .qt{font-weight:700;font-size:14px;line-height:1.25}
+.qrow .qs{font-size:12px;color:var(--muted);margin-top:2px}
+.xpchip{margin-left:auto;flex:none;font-family:var(--disp);font-size:11px;font-weight:700;padding:5px 9px;border-radius:10px;color:var(--c,var(--accent));background:color-mix(in srgb,var(--c,var(--accent)) 14%,transparent)}
+/* ===== branch grid ===== */
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 16px 0}
+.bt{padding:12px 6px 10px;border-radius:18px;background:var(--panel);border:1px solid var(--stroke);text-align:center;position:relative;overflow:hidden;transition:transform .15s}
+.bt:active{transform:scale(.96)}
+.bt .i{font-size:24px;display:block}
+.bt .n{font-size:12px;font-weight:700;margin-top:3px;display:block}
+.bt .p{position:absolute;left:0;bottom:0;height:3px;background:var(--c);box-shadow:0 0 10px var(--c)}
+.bt.on{border-color:color-mix(in srgb,var(--c) 60%,transparent);background:color-mix(in srgb,var(--c) 16%,var(--panel));box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent),0 10px 30px -12px var(--c)}
+.bhead{margin:16px 16px 0;padding:16px;display:flex;gap:14px;align-items:center}
+.bhead .bi{font-size:34px;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);flex:none}
+.bhead h2{font-family:var(--disp);font-size:18px;font-weight:700}
+.bhead p{font-size:12px;color:var(--muted);margin-top:3px}
+.bhead .xpb i{background:var(--c);box-shadow:0 0 10px var(--c)}
+/* ===== tree ===== */
+.tree{position:relative;margin:10px 16px 0;height:1010px}
+.tree svg.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tn{position:absolute;transform:translate(-50%,0);width:150px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.hexw{position:relative;width:86px;height:96px;transition:transform .2s}
+.tn:active .hexw{transform:scale(.93)}
+.hex,.hexin{position:absolute;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.hex{inset:0;background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 30%,#000))}
+.hexin{inset:3px;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--c) 35%,#121726),#0b0f19 75%);display:grid;place-items:center;font-size:34px}
+.tn.ready .hexw{filter:drop-shadow(0 0 8px var(--c));animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{filter:drop-shadow(0 0 20px var(--c))}}
+.tn.locked .hex{background:#2a3144}
+.tn.locked .hexin{background:#10141f;filter:grayscale(1);opacity:.55}
+.tn.max .hex{background:linear-gradient(160deg,#fff0b8,var(--gold),#a8781a)}
+.tn.max .hexw{filter:drop-shadow(0 0 18px rgba(255,207,92,.55))}
+.tn .lockb{position:absolute;right:2px;bottom:6px;width:26px;height:26px;border-radius:50%;background:#1a2030;border:2px solid var(--bg);display:grid;place-items:center;font-size:12px}
+.tn .nm{font-weight:800;font-size:14px;margin-top:8px}
+.tn.locked .nm{color:var(--dim)}
+.dia{display:flex;gap:5px;margin-top:5px}
+.dia i{width:9px;height:9px;transform:rotate(45deg);border-radius:2px;background:#262d40}
+.dia i.f{background:var(--c);box-shadow:0 0 8px var(--c)}
+.tn.max .dia i.f{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.tn .st{font-size:11px;color:var(--muted);margin-top:4px;font-weight:600}
+.tn.crown .hexw{width:100px;height:112px}
+.tn.crown .hexin{font-size:42px}
+/* ===== sheet ===== */
+.ov{position:fixed;inset:0;background:rgba(2,3,8,.66);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:40;display:none;align-items:flex-end}
+.ov.on{display:flex;animation:fadein .2s}
+@keyframes fadein{from{opacity:0}}
+.sheet{width:100%;max-height:90vh;overflow:auto;border-radius:28px 28px 0 0;padding:8px 18px calc(22px + var(--safe-b));background:linear-gradient(180deg,#161c2c,#0c1018 40%);border-top:1px solid var(--stroke2);animation:up .35s cubic-bezier(.2,.9,.25,1)}
+@keyframes up{from{transform:translateY(40%)}}
+.grab{width:42px;height:5px;border-radius:3px;background:rgba(255,255,255,.15);margin:4px auto 16px}
+.sh{display:flex;gap:14px;align-items:center}
+.sh .hexw{width:64px;height:72px;flex:none}
+.sh .hexin{font-size:28px}
+.sh h3{font-family:var(--disp);font-size:19px;font-weight:700;line-height:1.2}
+.sh .sub{font-size:12px;color:var(--muted);margin-top:4px}
+.track{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:18px}
+.track div{height:30px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--stroke);display:grid;place-items:center;font-family:var(--disp);font-size:11px;font-weight:700;color:var(--dim)}
+.track div.f{background:color-mix(in srgb,var(--c) 22%,transparent);border-color:color-mix(in srgb,var(--c) 55%,transparent);color:var(--text)}
+.track div.cur{border-color:var(--c);color:var(--c);border-style:dashed}
+.lvh{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 8px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.qc{display:flex;gap:12px;padding:14px;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid var(--stroke);margin-bottom:8px;align-items:flex-start;width:100%}
+.qc .ck{width:26px;height:26px;border-radius:50%;border:2px solid color-mix(in srgb,var(--c) 60%,transparent);flex:none;display:grid;place-items:center;font-size:13px;margin-top:1px}
+.qc.done .ck{background:var(--ok);border-color:var(--ok);color:#03241a;font-weight:900}
+.qc.done{border-color:rgba(64,224,160,.25)}
+.qc.lk{opacity:.4}
+.qc.lk .ck{border-color:var(--dim)}
+.qc .b{flex:1;min-width:0}
+.qc .t{font-weight:800;font-size:14px}
+.qc .h{font-size:12.5px;color:var(--muted);margin-top:3px}
+.qc .a{margin-top:10px;display:flex;gap:8px;align-items:center}
+.pill{font-size:12px;font-weight:800;padding:7px 12px;border-radius:11px;background:var(--c);color:#090c14}
+.pill.gh{background:transparent;border:1px solid rgba(64,224,160,.4);color:var(--ok)}
+.lockmsg{font-size:12px;color:var(--dim);padding:10px 14px;border:1px dashed var(--stroke2);border-radius:14px;text-align:center}
+.task{margin-top:16px;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--c) 10%,transparent);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font-size:14px}
+.task b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin-bottom:4px}
+.tmpl{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tmpl button{font-size:12px;font-weight:700;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--stroke2);color:var(--muted)}
+textarea{width:100%;min-height:160px;background:rgba(0,0,0,.35);color:var(--text);border:1px solid var(--stroke2);border-radius:18px;padding:14px;font:inherit;font-size:15px;resize:vertical;margin-top:10px;transition:border-color .2s}
+textarea:focus{outline:none;border-color:var(--c,var(--accent));box-shadow:0 0 0 4px color-mix(in srgb,var(--c,var(--accent)) 15%,transparent)}
+.meter{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12px;color:var(--muted);font-weight:600}
+.meter .xpb{flex:1;margin:0;height:4px}
+.meter .xpb i{background:var(--c,var(--accent));box-shadow:none}
+.cta{display:block;width:100%;padding:16px;border-radius:18px;font-family:var(--disp);font-weight:700;font-size:14px;margin-top:14px;text-align:center;
+background:linear-gradient(135deg,var(--c,var(--accent)),color-mix(in srgb,var(--c,var(--accent)) 55%,#d26bff));color:#fff;box-shadow:0 12px 30px -10px var(--c,var(--accent));transition:opacity .2s,transform .15s}
+.cta:active{transform:scale(.98)}
+.cta:disabled{opacity:.3;box-shadow:none}
+.cta.gh{background:rgba(255,255,255,.05);border:1px solid var(--stroke2);box-shadow:none;font-family:inherit;font-weight:700}
+.cta.red{background:transparent;border:1px solid rgba(255,92,108,.5);color:#ff7a88;box-shadow:none;font-family:inherit;font-weight:700}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:16px}
+.week div{text-align:center;font-size:10px;font-weight:700;color:var(--muted)}
+.week div i{display:grid;place-items:center;height:38px;border-radius:12px;margin-top:4px;background:rgba(255,255,255,.04);border:1px solid var(--stroke);font-style:normal;font-size:16px}
+.week div i.f{background:rgba(64,224,160,.16);border-color:rgba(64,224,160,.45)}
+.week div i.td{border-color:var(--ok);border-style:dashed}
+/* ===== journal ===== */
+.fchips{display:flex;gap:8px;padding:14px 16px 0}
+.fchips button{font-size:13px;font-weight:700;padding:8px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--stroke);color:var(--muted)}
+.fchips button.on{color:var(--text);border-color:rgba(139,125,255,.5);background:rgba(139,125,255,.15)}
+.dh{margin:20px 16px 8px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.jr{margin:0 16px 8px;padding:14px;position:relative;overflow:hidden}
+.jr::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);box-shadow:0 0 12px var(--c)}
+.jr .h{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);font-weight:600}
+.jr .qt{font-weight:800;margin:6px 0}
+.jr p{white-space:pre-wrap;font-size:14px;color:#c8cfdd}
+.jr.clip p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.empty{text-align:center;color:var(--muted);padding:50px 30px}
+.empty b{font-size:48px;display:block;margin-bottom:10px}
+/* ===== awards ===== */
+.achs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 16px}
+.ach{padding:14px;display:flex;gap:12px;align-items:center}
+.ach .ai{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:rgba(255,207,92,.12);border:1px solid rgba(255,207,92,.35);flex:none}
+.ach .an{font-weight:800;font-size:13px;line-height:1.2}
+.ach .ap{font-size:11px;color:var(--muted);margin-top:3px}
+.ach.no .ai{background:rgba(255,255,255,.04);border-color:var(--stroke);filter:grayscale(1);opacity:.45}
+.ach.no .an{color:var(--muted)}
+.ach .xpb{height:4px;margin-top:6px}
+.ach .xpb i{background:var(--gold);box-shadow:none}
+.setc{margin:0 16px;padding:16px}
+/* ===== nav ===== */
+.nav{position:fixed;left:12px;right:12px;bottom:calc(10px + var(--safe-b));display:flex;padding:6px;border-radius:24px;background:rgba(16,20,31,.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--stroke2);z-index:30;box-shadow:0 20px 40px -10px #000}
+.nav button{flex:1;padding:8px 0 7px;border-radius:18px;font-size:11px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:1px;transition:background .2s,color .2s}
+.nav button b{font-size:20px;font-weight:400;filter:grayscale(1);opacity:.55;transition:all .2s}
+.nav button.on{background:rgba(139,125,255,.16);color:var(--text)}
+.nav button.on b{filter:none;opacity:1;transform:translateY(-1px)}
+/* ===== toast / levelup ===== */
+.toasts{position:fixed;left:0;right:0;top:12px;z-index:80;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.toast{padding:10px 18px;border-radius:16px;font-weight:800;background:rgba(22,27,42,.95);border:1px solid rgba(255,207,92,.45);color:var(--gold);box-shadow:0 10px 30px -8px #000;animation:tin .4s cubic-bezier(.2,.9,.3,1.3)}
+.toast.out{animation:tout .3s forwards}
+@keyframes tin{from{transform:translateY(-30px) scale(.9);opacity:0}}
+@keyframes tout{to{transform:translateY(-20px);opacity:0}}
+.lu{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(139,125,255,.45),rgba(3,4,10,.94) 65%)}
+.lu.on{display:grid}
+.lu canvas{position:absolute;inset:0;width:100%;height:100%}
+.lu .in{text-align:center;position:relative;animation:pop .7s cubic-bezier(.2,.9,.3,1.4)}
+.lu .k{font-family:var(--disp);letter-spacing:.3em;font-size:12px;font-weight:700;color:var(--gold)}
+.lu .big{font-family:var(--disp);font-size:120px;font-weight:800;line-height:1;margin:6px 0;background:linear-gradient(180deg,#fff 20%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(255,207,92,.5))}
+.lu .tt{font-family:var(--disp);font-size:20px;font-weight:700}
+.lu .hint{font-size:12px;color:var(--muted);margin-top:28px}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+</style>
+</head>
+<body>
+<div class="mini" id="mini" style="display:none">
+<div class="av" id="miniAv">?</div>
+<div class="mid"><div class="t"><b id="miniL">Ур. 1</b><span id="miniX">0 / 100 XP</span></div><div class="xpb"><i id="miniBar"></i></div></div>
+<div class="flame" id="miniS">🔥 0</div>
+</div>
+<main>
+<!-- ГЕРОЙ -->
+<section class="view on" id="v-home">
+<div class="hero panel">
+<div class="hrow">
+<div class="ringav" id="ringav"></div>
+<div style="min-width:0">
+<div class="hname" id="hName">Игрок</div>
+<div class="hcls" id="hCls">Странник</div>
+</div>
+</div>
+<div class="hxp"><div class="row"><b id="hLvl">Уровень 1</b><span id="hXp">0 / 100 XP</span></div><div class="xpb"><i id="hBar"></i></div></div>
+<div class="kpis" id="kpis"></div>
+</div>
+<div class="sec"><h3>Характеристики</h3><span>прогресс веток</span></div>
+<div class="radar panel" id="radar"></div>
+<div class="sec"><h3>Ежедневный квест</h3><span id="dailySub"></span></div>
+<button class="daily panel" id="dailyCard" data-daily="1"></button>
+<div class="sec"><h3>Доступные квесты</h3><span>выбери и сделай</span></div>
+<div id="nextQ"></div>
+</section>
+<!-- ДРЕВО -->
+<section class="view" id="v-tree">
+<div class="bgrid" id="bgrid"></div>
+<div class="bhead panel" id="bhead"></div>
+<div class="tree" id="tree"></div>
+</section>
+<!-- ЖУРНАЛ -->
+<section class="view" id="v-log">
+<div class="fchips" id="fchips"><button class="on" data-f="all">Все</button><button data-f="q">Квесты</button><button data-f="d">Дни</button></div>
+<div id="log"></div>
+</section>
+<!-- НАГРАДЫ -->
+<section class="view" id="v-awards">
+<div class="sec"><h3>Достижения</h3><span id="achCnt"></span></div>
+<div class="achs" id="achs"></div>
+<div class="sec"><h3>Ранги</h3><span>каждые 2 уровня</span></div>
+<div class="setc panel" id="ranks"></div>
+<div class="sec"><h3>Данные</h3></div>
+<div class="setc panel">
+<div class="muted" style="font-size:13px" id="storeInfo"></div>
+<button class="cta gh" id="exportBtn">Скопировать бэкап</button>
+<button class="cta gh" id="importBtn">Восстановить из бэкапа</button>
+<button class="cta red" id="resetBtn">Сбросить весь прогресс</button>
+</div>
+</section>
+</main>
+<nav class="nav">
+<button class="on" data-v="home"><b>🛡️</b>Герой</button>
+<button data-v="tree"><b>🌳</b>Древо</button>
+<button data-v="log"><b>📜</b>Журнал</button>
+<button data-v="awards"><b>🏆</b>Награды</button>
+</nav>
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<div class="toasts" id="toasts"></div>
+<div class="lu" id="lu"><canvas id="fx"></canvas><div class="in"><div class="k">НОВЫЙ УРОВЕНЬ</div><div class="big" id="luN">2</div><div class="tt" id="luT"></div><div class="hint">нажми, чтобы продолжить</div></div></div>
+<script>
+const XP_BY_LVL = [20, 40, 70];
+const BRANCHES = [
+{id:'mind', name:'Мышление', icon:'🧠', color:'#7c8cff', desc:'Фокус, планирование и решения. Это база, на которой растёт всё остальное.', skills:[
+{id:'focus', icon:'🎯', name:'Фокус', desc:'Глубокая работа без отвлечений', lv:[
+[['3 помидора за день','Поработай 3 раза по 25 минут, телефон в другой комнате. Что успел сделать?'],['Тишина в телефоне','Отключи уведомления соцсетей и мессенджеров, кроме важных. Что отключил и как ощущения?']],
+[['Неделя глубокой работы','7 дней подряд по 2 часа глубокой работы. Опиши, как прошли дни.'],['Цифровой детокс','Полдня без соцсетей и новостей. Чем занимался и что заметил?']],
+[['40 часов фокуса','Месяц веди учёт времени глубокой работы и набери 40+ часов. Пришли итог и выводы.'],['Свои правила фокуса','Сформулируй 5 личных правил фокуса и соблюдай их 2 недели. Что сработало?']]]},
+{id:'plan', icon:'🗺️', name:'Планирование', desc:'Цели, недели, приоритеты', lv:[
+[['План на завтра','Вечером выпиши 3 главные задачи на завтра. Выполнил?'],['Разгрузка головы','Выпиши все дела, идеи и обещания в один список. Сколько набралось?']],
+[['Недельный обзор','Подведи итоги недели и спланируй следующую. Что получилось, что нет?'],['Цели на квартал','3 цели на квартал по SMART: конкретные, измеримые, со сроком.']],
+[['4 обзора подряд','Месяц еженедельных обзоров без пропусков. Как изменилась продуктивность?'],['План на год','Годовой план с разбивкой по кварталам и ключевыми метриками.']]]},
+{id:'decide', icon:'⚖️', name:'Решения', desc:'Думать ясно, ошибаться реже', lv:[
+[['Разбор решения','Разбери одно реальное решение: плюсы и минусы, худший сценарий, обратимость.'],['Мои искажения','Изучи когнитивные искажения и выпиши 5 своих с примерами из жизни.']],
+[['Дневник решений','5 записей: решение, ожидаемый исход, уверенность в %.'],['Закрыть висяк','Прими решение, которое откладывал больше месяца. Какое и почему именно так?']],
+[['Ревизия решений','Через месяц сравни ожидания с реальностью. Где ошибся и почему?'],['Pre-mortem','Представь, что крупный проект провалился. Выпиши причины и меры защиты.']]]}
+]},
+{id:'comm', name:'Коммуникация', icon:'🗣️', color:'#4fc3f7', desc:'Говорить, договариваться, строить связи. Главный ускоритель карьеры.', skills:[
+{id:'speak', icon:'🎤', name:'Выступления', desc:'Уверенно говорить на публику', lv:[
+[['Видео о себе','Запиши 2-минутный рассказ о себе и пересмотри. Что улучшить?'],['Голос на встрече','Выскажись или задай вопрос на встрече или созвоне. Как прошло?']],
+[['5-минутный доклад','Выступи перед людьми с докладом на 5+ минут. Тема и обратная связь?'],['5 питчей','Запиши 5 видео-питчей своей идеи или работы. Что поменялось от первого к пятому?']],
+[['Воркшоп 15+ мин','Проведи презентацию или обучение на 15+ минут.'],['Без бумажки','Выступи перед незнакомой аудиторией без шпаргалки.']]]},
+{id:'negot', icon:'🤝', name:'Переговоры', desc:'Добиваться своих условий', lv:[
+[['Моя альтернатива','Разберись, что такое BATNA (лучшая альтернатива сделке), и опиши свою в текущей рабочей ситуации.'],['Попроси больше','Попроси скидку или условия получше: в магазине, у подрядчика, где угодно.']],
+[['Переговоры с целью','Подготовь цель, уступки и аргументы, потом проведи переговоры. Итог?'],['Тренировка возражений','Отработай с другом 3 сложных возражения в ролевой игре.']],
+[['Деньги','Проведи переговоры о зарплате, ставке или контракте. Результат?'],['Выгодная сделка','Закрой договорённость, которая принесла измеримую выгоду.']]]},
+{id:'net', icon:'🕸️', name:'Нетворкинг', desc:'Люди, которые открывают двери', lv:[
+[['Оживить связи','Напиши трём старым знакомым просто узнать, как дела. Что ответили?'],['Профиль','Обнови профиль на hh, в LinkedIn или Telegram: фото, описание, достижения.']],
+[['3 новых контакта','Сходи на митап или мероприятие и познакомься с тремя людьми.'],['Совет от сильного','Попроси совета у человека, который сильнее тебя в профессии.']],
+[['Отдать сети','Помоги 5 людям: рекомендация, контакт, совет.'],['Собрать людей','Организуй встречу или созвон для группы людей по интересам.']]]}
+]},
+{id:'career', name:'Карьера', icon:'💼', color:'#b76cff', desc:'Резюме, английский, лидерство. Прямой путь на следующую ступень.', skills:[
+{id:'brand', icon:'📄', name:'Личный бренд', desc:'Резюме, позиционирование, видимость', lv:[
+[['Резюме в цифрах','Перепиши резюме: результаты в цифрах вместо обязанностей. Пример до и после?'],['Кто я в одной фразе','Сформулируй позиционирование: кто ты, кому и чем полезен.']],
+[['Фидбек на резюме','Покажи резюме двум людям (лучше рекрутеру или старшему коллеге) и внеси правки.'],['3 поста','Опубликуй 3 поста о своей работе или опыте. Где и какая реакция?']],
+[['Портфолио','Собери 3+ кейса: задача, что сделал, результат.'],['3 собеседования','Пройди 3 собеседования, даже если не собираешься уходить. Что узнал о своей рыночной цене?']]]},
+{id:'eng', icon:'🌍', name:'Английский', desc:'Открывает весь мировой рынок', lv:[
+[['Замер уровня','Пройди тест уровня (например, EF SET) и запиши результат.'],['50 проф. слов','Выучи 50 слов и выражений своей профессии.']],
+[['14 дней подряд','14 дней по 20 минут английского без пропусков.'],['Без субтитров','Посмотри 3 профессиональных доклада на английском без субтитров.']],
+[['5 разговоров','Проведи 5 разговорных сессий с носителем или репетитором.'],['Пост на английском','Напиши статью или пост на английском и получи фидбек.']]]},
+{id:'lead', icon:'👑', name:'Лидерство', desc:'Вести людей и проекты', lv:[
+[['Инициатива','Возьми задачу, за которую никто не берётся. Какую и что сделал?'],['Обратная связь','Дай кому-то конструктивную обратную связь по схеме ситуация → поведение → влияние (SBI).']],
+[['Ментор','Проведи 3 встречи с новичком как ментор.'],['Делегирование','Делегируй задачу и доведи её до результата, не делая за человека.']],
+[['Свой проект','Проведи проект или команду от старта до результата.'],['Путь наверх','Обсуди с руководителем путь к следующей должности и получи конкретный план.']]]}
+]},
+{id:'money', name:'Финансы', icon:'💰', color:'#f5c451', desc:'Учёт, подушка, рост дохода. Финансовая свобода даёт право выбора.', skills:[
+{id:'budget', icon:'📊', name:'Учёт и бюджет', desc:'Понимать, куда уходят деньги', lv:[
+[['Неделя учёта','Записывай все траты 7 дней. Что удивило?'],['Мой минимум','Посчитай обязательные расходы в месяц.']],
+[['30 дней учёта','Веди учёт месяц без пропусков. Распределение по категориям?'],['Минус 3 утечки','Найди и убери 3 ненужные траты или подписки. Сколько сэкономил?']],
+[['Бюджет на месяц','Составь бюджет на месяц и уложись в него.'],['Квартальный анализ','3 месяца учёта: разбор, выводы и что меняешь.']]]},
+{id:'safety', icon:'🛡️', name:'Подушка', desc:'Запас прочности на чёрный день', lv:[
+[['Отдельный счёт','Открой отдельный счёт или копилку для подушки.'],['Автоплатёж себе','Настрой автоперевод 10%+ с каждого дохода.']],
+[['1 месяц','Накопи один месячный расход.'],['План по долгам','Закрой самый дорогой долг или составь план погашения.']],
+[['3 месяца','Подушка на 3 месяца расходов.'],['6 месяцев','Подушка на 6 месяцев. Полная свобода манёвра.']]]},
+{id:'income', icon:'📈', name:'Рост капитала', desc:'Инвестиции и дополнительный доход', lv:[
+[['Финграмотность','Разберись в сложном проценте, инфляции и диверсификации. Пришли конспект своими словами.'],['Книга о деньгах','Прочитай книгу о личных финансах. 3 главные идеи?']],
+[['Стратегия на бумаге','Цели, сроки, допустимый риск, распределение активов.'],['Первый доп. доход','Найди способ дополнительного дохода и заработай первые деньги.']],
+[['Регулярность','3 месяца пополняй инвестиции по своей стратегии.'],['Доход +20%','Увеличь доход на 20%: повышение, клиенты, проекты. Как удалось?']]]}
+]},
+{id:'health', name:'Энергия', icon:'⚡', color:'#3ddc84', desc:'Сон, тело, восстановление. Без энергии не работает ни одна другая ветка.', skills:[
+{id:'sleep', icon:'🌙', name:'Сон', desc:'Главный бустер всех статов', lv:[
+[['Режим 7 дней','Неделю ложись в одно и то же время (±30 минут).'],['Без экрана','5 вечеров без экрана за 30 минут до сна. Разница в самочувствии?']],
+[['Трекинг','2 недели отслеживай сон, в среднем должно быть 7+ часов.'],['Спальня','Затемнение, прохлада, тишина. Что поменял?']],
+[['Месяц режима','Месяц стабильного режима сна.'],['Без будильника','5 раз за неделю проснись сам, без будильника.']]]},
+{id:'body', icon:'💪', name:'Тело', desc:'Сила и выносливость', lv:[
+[['3 тренировки','3 тренировки за неделю, любые.'],['10к шагов','10 000 шагов 5 дней за неделю.']],
+[['12 за месяц','12 тренировок за месяц.'],['Замеры','Запиши свои отжимания, планку и время на 1 км.']],
+[['+20%','Улучши свои замеры на 20%.'],['Челлендж','Поучаствуй в забеге, соревновании или публичном челлендже.']]]},
+{id:'stress', icon:'🧘', name:'Стресс', desc:'Восстановление и спокойствие', lv:[
+[['5 дней дыхания','5 дней по 5 минут дыхательной практики или медитации.'],['Карта стресса','3 главных источника стресса и что с каждым можно сделать.']],
+[['Дневник эмоций','Неделю записывай эмоции и рефлексию. Какие паттерны заметил?'],['Настоящий выходной','Целый день без работы и рабочих чатов.']],
+[['30 дней практики','30 дней медитации или дыхания.'],['Убрать источник','Реши проблему с одним источником стресса: поговори, закрой или измени.']]]}
+]},
+{id:'learn', name:'Обучение', icon:'📚', color:'#ff8a65', desc:'Учиться быстро и применять. Метанавык, который ускоряет все остальные.', skills:[
+{id:'read', icon:'📖', name:'Чтение', desc:'Чужой опыт в сжатом виде', lv:[
+[['50 страниц','Прочитай 50 страниц нон-фикшна. О чём книга?'],['Список на год','Составь список из 10 книг на год под свои цели.']],
+[['Конспект','Дочитай книгу и выпиши из неё 5 идей.'],['Применить','Примени одну идею из книги и опиши результат.']],
+[['5 книг за квартал','Прочитай 5 книг за 3 месяца. Какая лучшая?'],['Пересказ','Перескажи книгу другу или в посте.']]]},
+{id:'notes', icon:'🗂️', name:'Система знаний', desc:'Второй мозг для идей', lv:[
+[['Одно место','Заведи единое место для заметок (Notion, Obsidian и т. п.).'],['10 инсайтов','Запиши 10 идей или инсайтов за неделю.']],
+[['Связи','Разбери заметки и свяжи их по темам.'],['Шпаргалка','Сделай шпаргалку по своей профессиональной области.']],
+[['2 месяца','Веди систему 2 месяца без забрасывания.'],['Из заметок в дело','Используй заметки, чтобы сделать статью, доклад или проект.']]]},
+{id:'ai', icon:'🤖', name:'AI и инструменты', desc:'Делать больше за меньшее время', lv:[
+[['Первая автоматизация','Автоматизируй одну рутинную задачу с помощью AI.'],['10 фишек','Освой 10 горячих клавиш или фишек в главном рабочем инструменте.']],
+[['Библиотека промптов','Собери 5+ рабочих промптов под свои задачи.'],['Мини-проект','Сделай с помощью AI скрипт, таблицу или бота.']],
+[['−3 часа в неделю','Сэкономь 3+ часа в неделю на автоматизации. Опиши, как именно.'],['Научить другого','Научи коллегу или друга своему AI-воркфлоу.']]]}
+]}
+];
+const TITLES = ['Новичок','Искатель','Ученик','Подмастерье','Практик','Специалист','Профи','Эксперт','Мастер','Грандмастер','Легенда'];
+const MIN_REPORT = 40;
+const CLASSES = {mind:'Стратег',comm:'Дипломат',career:'Лидер',money:'Магнат',health:'Атлет',learn:'Мудрец'};
+const RANK_ICONS = ['🌱','🧭','📘','🔨','⚙️','🎯','💎','🦅','🐉','👑','🌟'];
+/* ===== Хранилище: облако Telegram, запасной вариант — localStorage ===== */
+const tg = window.Telegram && window.Telegram.WebApp;
+const hasCloud = !!(tg && tg.CloudStorage && tg.isVersionAtLeast && tg.isVersionAtLeast('6.9') && tg.initData);
+const lsGet = keys => { const o={}; keys.forEach(k=>{ const v=localStorage.getItem('st_'+k); if(v!=null) o[k]=v; }); return o; };
+const lsKeys = () => Object.keys(localStorage).filter(k=>k.startsWith('st_')).map(k=>k.slice(3));
+const Store = {
+get(keys){ return new Promise(res=>{ if(!keys.length) return res({});
+if(hasCloud) tg.CloudStorage.getItems(keys,(e,v)=>res(e?lsGet(keys):(v||{}))); else res(lsGet(keys)); }); },
+set(k,v){ v=String(v).slice(0,4000); try{ localStorage.setItem('st_'+k,v); }catch(e){}
+return new Promise(res=>{ if(hasCloud) tg.CloudStorage.setItem(k,v,()=>res()); else res(); }); },
+keys(){ return new Promise(res=>{ if(hasCloud) tg.CloudStorage.getKeys((e,k)=>res(e?lsKeys():(k||[]))); else res(lsKeys()); }); },
+del(keys){ keys.forEach(k=>localStorage.removeItem('st_'+k));
+return new Promise(res=>{ if(hasCloud && keys.length) tg.CloudStorage.removeItems(keys,()=>res()); else res(); }); }
+};
+/* ===== Состояние ===== */
+let S = {done:{}, days:[], dxp:0, seen:[]};
+const save = () => Store.set('state', JSON.stringify(S));
+const qid = (s,l,i) => s.id+'.'+l+'.'+i;
+const today = () => { const d=new Date(); return Math.floor((d - d.getTimezoneOffset()*6e4)/864e5); };
+const ALLQ=[], QMAP={};
+BRANCHES.forEach(b=>b.skills.forEach(s=>s.lv.forEach((lv,l)=>lv.forEach((q,i)=>{
+const o={id:qid(s,l,i),b,s,l,i,t:q[0],h:q[1],xp:XP_BY_LVL[l]}; ALLQ.push(o); QMAP[o.id]=o; }))));
+const skillLevel = s => { let l=0; for(let i=0;i<3;i++){ if(s.lv[i].every((_,j)=>S.done[qid(s,i,j)])) l=i+1; else break; } return l; };
+const skillDone = s => { let n=0; s.lv.forEach((lv,l)=>lv.forEach((_,i)=>{ if(S.done[qid(s,l,i)]) n++; })); return n; };
+const skillOpen = (b,i) => i===0 || skillLevel(b.skills[i-1])>=1;
+const branchDone = b => b.skills.reduce((a,s)=>a+skillDone(s),0);
+const branchMax = b => b.skills.every(s=>skillLevel(s)===3);
+const totalXP = () => { let x=S.dxp; for(const k in S.done) if(QMAP[k]) x+=QMAP[k].xp; return x; };
+const lvlInfo = xp => { let L=1,need=100; while(xp>=need){ xp-=need; L++; need=100+50*(L-1); } return {L,cur:xp,need}; };
+const rankIdx = L => Math.min(Math.floor((L-1)/2), TITLES.length-1);
+const titleOf = L => TITLES[rankIdx(L)];
+const streak = () => { const set=new Set(S.days); let d=today(); if(!set.has(d)) d--; let n=0; while(set.has(d)){ n++; d--; } return n; };
+const maxedSkills = () => BRANCHES.reduce((a,b)=>a+b.skills.filter(s=>skillLevel(s)===3).length,0);
+const qCount = () => Object.keys(S.done).filter(k=>QMAP[k]).length;
+const heroClass = () => { let best=null,bv=0; BRANCHES.forEach(b=>{ const v=branchDone(b); if(v>bv){bv=v;best=b;} }); return best?{n:CLASSES[best.id],b:best}:{n:'Странник',b:null}; };
+const available = () => { const out=[]; BRANCHES.forEach(b=>b.skills.forEach((s,i)=>{ if(!skillOpen(b,i)) return; const l=skillLevel(s); if(l>=3) return;
+s.lv[l].forEach((_,j)=>{ const id=qid(s,l,j); if(!S.done[id]) out.push(QMAP[id]); }); })); return out; };
+const ACH = [
+{id:'first',i:'🌱',n:'Первый шаг',d:'Сдай первый отчёт',p:()=>[qCount(),1]},
+{id:'q10',i:'📝',n:'Десятка',d:'10 квестов',p:()=>[qCount(),10]},
+{id:'q50',i:'📚',n:'Полсотни',d:'50 квестов',p:()=>[qCount(),50]},
+{id:'s3',i:'🔥',n:'Разогрев',d:'Стрик 3 дня',p:()=>[streak(),3]},
+{id:'s7',i:'☄️',n:'Неделя огня',d:'Стрик 7 дней',p:()=>[streak(),7]},
+{id:'s30',i:'🌋',n:'Железная воля',d:'Стрик 30 дней',p:()=>[streak(),30]},
+{id:'max1',i:'⭐',n:'Мастер навыка',d:'Навык на 3 уровень',p:()=>[maxedSkills(),1]},
+{id:'all6',i:'🧭',n:'Разносторонний',d:'Квест в каждой ветке',p:()=>[BRANCHES.filter(b=>branchDone(b)>0).length,6]},
+{id:'branch',i:'🏅',n:'Хозяин ветки',d:'Закрыть ветку целиком',p:()=>[BRANCHES.filter(branchMax).length,1]},
+{id:'l5',i:'🥉',n:'Уровень 5',d:'Достичь 5 уровня',p:()=>[lvlInfo(totalXP()).L,5]},
+{id:'l10',i:'🥈',n:'Уровень 10',d:'Достичь 10 уровня',p:()=>[lvlInfo(totalXP()).L,10]},
+{id:'all',i:'👑',n:'Легенда древа',d:'Все 18 навыков на максимум',p:()=>[maxedSkills(),18]},
+];
+const achDone = a => { const [c,t]=a.p(); return c>=t; };
+/* ===== Утилиты UI ===== */
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const haptic = (t='light') => { try{ t==='ok'?tg.HapticFeedback.notificationOccurred('success'):tg.HapticFeedback.impactOccurred(t); }catch(e){} };
+const user = () => (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || null;
+const hexHTML = (icon,extra='') => `<div class="hexw"><div class="hex"></div><div class="hexin">${icon}</div>${extra}</div>`;
+let curBranch = BRANCHES[0].id, curView='home', logFilter='all';
+function avatarHTML(){ const u=user(); const name=u?(u.first_name||'Игрок'):'Игрок';
+return u&&u.photo_url ? `<img src="${esc(u.photo_url)}" alt="">` : esc(name[0].toUpperCase()); }
+/* ===== ГЕРОЙ ===== */
+function renderHome(){
+const x=totalXP(), li=lvlInfo(x), u=user(), cls=heroClass();
+const r=40, C=2*Math.PI*r, p=li.cur/li.need;
+$('ringav').innerHTML=`<svg viewBox="0 0 92 92"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7dff"/><stop offset="1" stop-color="#d26bff"/></linearGradient></defs>
+<circle cx="46" cy="46" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="5"/>
+<circle cx="46" cy="46" r="${r}" fill="none" stroke="url(#rg)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" style="transition:stroke-dashoffset .8s"/></svg>
+<div class="av">${avatarHTML()}</div><div class="lvb">УР. ${li.L}</div>`;
+$('hName').textContent = u ? (u.first_name||'Игрок') : 'Игрок';
+$('hCls').innerHTML = `${RANK_ICONS[rankIdx(li.L)]} ${titleOf(li.L)} · ${cls.n}`;
+$('hLvl').textContent = 'Уровень '+li.L;
+$('hXp').textContent = li.cur+' / '+li.need+' XP';
+$('hBar').style.width = (p*100)+'%';
+$('kpis').innerHTML = `<div class="kpi"><b>${streak()}🔥</b><span>стрик</span></div><div class="kpi"><b>${qCount()}</b><span>из ${ALLQ.length} квестов</span></div><div class="kpi"><b>${x}</b><span>всего XP</span></div>`;
+renderRadar(); renderDailyCard();
+const av=available(); const seen=new Set(); const pick=[];
+av.forEach(q=>{ if(!seen.has(q.s.id) && pick.length<5){ seen.add(q.s.id); pick.push(q); } });
+$('nextQ').innerHTML = pick.map(q=>`<button class="qrow panel" style="--c:${q.b.color}" data-q="${q.id}">
+<div class="qi">${q.s.icon}</div><div style="min-width:0"><div class="qt">${esc(q.t)}</div><div class="qs">${q.b.name} · ${q.s.name} · ур. ${q.l+1}</div></div><span class="xpchip">+${q.xp}</span></button>`).join('')
+|| `<div class="empty"><b>👑</b>Все квесты пройдены. Ты легенда.</div>`;
+}
+function renderRadar(){
+const cx=170,cy=150,R=100,N=6, ang=i=>-Math.PI/2+i*2*Math.PI/N, pt=(i,r)=>[cx+r*Math.cos(ang(i)), cy+r*Math.sin(ang(i))];
+let g='';
+[1/3,2/3,1].forEach(k=>{ g+=`<polygon points="${[...Array(N)].map((_,i)=>pt(i,R*k).join(',')).join(' ')}" fill="${k===1?'rgba(255,255,255,.02)':'none'}" stroke="rgba(255,255,255,${k===1?.12:.06})" stroke-width="1"/>`; });
+for(let i=0;i<N;i++){ const [x,y]=pt(i,R); g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(255,255,255,.06)"/>`; }
+const vals=BRANCHES.map(b=>branchDone(b)/18);
+const poly=vals.map((v,i)=>pt(i,R*Math.max(v,.06)).join(',')).join(' ');
+g+=`<defs><linearGradient id="rf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7dff" stop-opacity=".55"/><stop offset="1" stop-color="#d26bff" stop-opacity=".25"/></linearGradient></defs>
+<polygon points="${poly}" fill="url(#rf)" stroke="#a99cff" stroke-width="2" stroke-linejoin="round" style="filter:drop-shadow(0 0 10px rgba(139,125,255,.6))"/>`;
+BRANCHES.forEach((b,i)=>{ const [x,y]=pt(i,R*Math.max(vals[i],.06)); g+=`<circle cx="${x}" cy="${y}" r="4" fill="${b.color}" stroke="#0b0f19" stroke-width="2"/>`;
+const [lx,ly]=pt(i,R+30); const anchor=Math.abs(lx-cx)<5?'middle':(lx>cx?'start':'end');
+g+=`<g data-gob="${b.id}" style="cursor:pointer"><text x="${lx}" y="${ly-4}" text-anchor="${anchor}" font-size="15">${b.icon}</text>
+<text x="${lx}" y="${ly+12}" text-anchor="${anchor}" font-size="11" font-weight="700" fill="#c8cfdd" font-family="Manrope,system-ui,sans-serif">${b.name}</text>
+<text x="${lx}" y="${ly+25}" text-anchor="${anchor}" font-size="10" font-weight="700" fill="${b.color}" font-family="Manrope,system-ui,sans-serif">${Math.round(vals[i]*100)}%</text></g>`; });
+$('radar').innerHTML=`<svg viewBox="0 0 340 300">${g}</svg>`;
+}
+function renderDailyCard(){
+const done=S.days.includes(today()), bonus=10+Math.min(streak(),10)*2;
+const c=$('dailyCard'); c.classList.toggle('done',done);
+$('dailySub').textContent = done ? 'выполнен' : 'обновляется в полночь';
+c.innerHTML = done
+? `<div class="ic">✅</div><div><div class="tt">Отчёт дня сдан</div><div class="sub">Стрик ${streak()} 🔥 · возвращайся завтра</div></div><span class="go">Смотреть</span>`
+: `<div class="ic">✍️</div><div><div class="tt">Отчёт дня</div><div class="sub">Что ты сделал сегодня для роста?</div></div><span class="go">+${bonus} XP</span>`;
+}
+/* ===== ДРЕВО ===== */
+function renderBranches(){
+$('bgrid').innerHTML = BRANCHES.map(b=>{ const p=branchDone(b)/18*100;
+return `<button class="bt ${b.id===curBranch?'on':''}" style="--c:${b.color}" data-b="${b.id}"><span class="i">${b.icon}</span><span class="n">${b.name}</span><span class="p" style="width:${p}%"></span></button>`; }).join('');
+const b=BRANCHES.find(x=>x.id===curBranch), d=branchDone(b);
+$('bhead').style.setProperty('--c',b.color);
+$('bhead').innerHTML=`<div class="bi">${b.icon}</div><div style="flex:1;min-width:0"><h2>${b.name}</h2><p>${b.desc}</p>
+<div class="xpb" style="margin-top:10px"><i style="width:${d/18*100}%"></i></div><p style="margin-top:6px">${d} из 18 квестов · ${b.skills.filter(s=>skillLevel(s)===3).length} из 3 навыков на максимуме</p></div>`;
+}
+function renderTree(){
+const b=BRANCHES.find(x=>x.id===curBranch), el=$('tree');
+const pos=[[27,20],[73,280],[27,540],[50,800]], H=1010, NH=96;
+el.style.setProperty('--c',b.color);
+const lit=[skillOpen(b,1),skillOpen(b,2),branchMax(b)];
+let paths='';
+for(let i=0;i<3;i++){
+const [x1,y1]=pos[i],[x2,y2]=pos[i+1], ya=y1+NH+78, yb=y2-10, my=(ya+yb)/2;
+const d=`M${x1} ${ya} C ${x1} ${my}, ${x2} ${my}, ${x2} ${yb}`;
+paths+=`<path d="${d}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
+if(lit[i]) paths+=`<path d="${d}" fill="none" stroke="${i===2?'#ffcf5c':b.color}" stroke-opacity=".25" stroke-width="10" vector-effect="non-scaling-stroke"/>
+<path d="${d}" fill="none" stroke="${i===2?'#ffcf5c':b.color}" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
+}
+let h=`<svg class="lines" viewBox="0 0 100 ${H}" preserveAspectRatio="none">${paths}</svg>`;
+b.skills.forEach((s,i)=>{
+const open=skillOpen(b,i), lvl=skillLevel(s), ready=open && lvl<3;
+const cls=!open?'locked':(lvl===3?'max':(ready?'ready':''));
+const st=!open?`🔒 нужен «${b.skills[i-1].name}» ур. 1`:(lvl===3?'Максимум':`${skillDone(s)}/6 квестов`);
+h+=`<button class="tn ${cls}" style="left:${pos[i][0]}%;top:${pos[i][1]}px" data-s="${s.id}">
+${hexHTML(s.icon, open?'':'<span class="lockb">🔒</span>')}
+<div class="nm">${s.name}</div><div class="dia">${[0,1,2].map(k=>`<i class="${k<lvl?'f':''}"></i>`).join('')}</div><div class="st">${st}</div></button>`;
+});
+const mx=branchMax(b);
+h+=`<button class="tn crown ${mx?'max':'locked'}" style="left:50%;top:${pos[3][1]}px" data-crown="1">${hexHTML(mx?'👑':'🏆')}
+<div class="nm">Мастер ветки</div><div class="st">${mx?'Ветка покорена':'Прокачай все 3 навыка до максимума'}</div></button>`;
+el.innerHTML=h;
+}
+/* ===== ШТОРКИ ===== */
+function openSheet(html,color){ const sh=$('sheet'); sh.style.setProperty('--c',color||'#8b7dff'); sh.innerHTML='<div class="grab"></div>'+html; $('ov').classList.add('on'); sh.scrollTop=0; }
+function closeSheet(){ $('ov').classList.remove('on'); }
+function showSkill(sid){
+const b=BRANCHES.find(x=>x.skills.some(s=>s.id===sid)), idx=b.skills.findIndex(s=>s.id===sid), s=b.skills[idx];
+const open=skillOpen(b,idx), lvl=skillLevel(s);
+let h=`<div class="sh">${hexHTML(s.icon)}<div><h3>${s.name}</h3><div class="sub">${b.icon} ${b.name} · ${s.desc}</div></div></div>
+<div class="track">${[0,1,2].map(k=>`<div class="${k<lvl?'f':(k===lvl&&open?'cur':'')}">${['I','II','III'][k]}</div>`).join('')}</div>`;
+if(!open) h+=`<div class="lockmsg" style="margin-top:16px">🔒 Навык откроется, когда «${b.skills[idx-1].name}» дойдёт до 1-го уровня</div>`;
+s.lv.forEach((lv,l)=>{
+const lk=!open||l>lvl;
+h+=`<div class="lvh"><span>Уровень ${['I','II','III'][l]}</span><span class="xpchip" style="margin:0">+${XP_BY_LVL[l]} XP / квест</span></div>`;
+if(lk && open){ h+=`<div class="lockmsg">Откроется после уровня ${['I','II','III'][l-1]}</div>`; return; }
+lv.forEach((q,i)=>{ const id=qid(s,l,i), d=S.done[id];
+h+=`<div class="qc ${d?'done':(lk?'lk':'')}"><div class="ck">${d?'✓':''}</div><div class="b"><div class="t">${esc(q[0])}</div><div class="h">${esc(q[1])}</div>
+${lk?'':`<div class="a">${d?`<button class="pill gh" data-r="${id}">Мой отчёт</button><span class="muted" style="font-size:12px">${new Date(d*1000).toLocaleDateString('ru-RU')}</span>`:`<button class="pill" data-q="${id}">Сдать отчёт</button>`}</div>`}</div></div>`;
+});
+});
+openSheet(h,b.color); haptic();
+}
+function meterBind(taId,meterId,btnId){
+const ta=$(taId), m=$(meterId), btn=$(btnId);
+const upd=()=>{ const n=ta.value.trim().length; m.querySelector('i').style.width=Math.min(n/MIN_REPORT,1)*100+'%';
+m.querySelector('span').textContent = n<MIN_REPORT ? `ещё ${MIN_REPORT-n} симв.` : '✓ готово'; btn.disabled=n<MIN_REPORT; };
+ta.oninput=upd; upd(); return ta;
+}
+const TEMPLATE = ['Что сделал: ','Результат: ','Вывод: '];
+function tmplBind(taId){ document.querySelectorAll('.tmpl button').forEach(bt=>bt.onclick=()=>{ const ta=$(taId); ta.value+=(ta.value&&!ta.value.endsWith('\n')?'\n':'')+bt.dataset.t; ta.focus(); ta.dispatchEvent(new Event('input')); }); }
+function showQuest(id){
+const q=QMAP[id];
+openSheet(`<div class="sh">${hexHTML(q.s.icon)}<div><h3>${esc(q.t)}</h3><div class="sub">${q.b.icon} ${q.s.name} · уровень ${['I','II','III'][q.l]}</div></div></div>
+<div class="task"><b>Задание</b>${esc(q.h)}</div>
+<div class="tmpl"><button data-t="${TEMPLATE[0]}">+ Что сделал</button><button data-t="${TEMPLATE[1]}">+ Результат</button><button data-t="${TEMPLATE[2]}">+ Вывод</button></div>
+<textarea id="rep" placeholder="Опиши конкретно: что сделал, какой результат (лучше в цифрах), что понял."></textarea>
+<div class="meter" id="rm"><div class="xpb"><i></i></div><span></span></div>
+<button class="cta" id="sendRep" disabled>Сдать отчёт · +${q.xp} XP</button>
+<button class="cta gh" data-back="${q.s.id}">← К навыку</button>`, q.b.color);
+meterBind('rep','rm','sendRep'); tmplBind('rep');
+$('sendRep').onclick=()=>submitQuest(id,$('rep').value.trim());
+}
+async function showReport(id){
+const q=QMAP[id], r=(await Store.get(['r_'+id]))['r_'+id]||'(текст не найден)';
+openSheet(`<div class="sh">${hexHTML(q.s.icon)}<div><h3>${esc(q.t)}</h3><div class="sub">Сдан ${new Date(S.done[id]*1000).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})} · +${q.xp} XP</div></div></div>
+<div class="task" style="white-space:pre-wrap"><b>Твой отчёт</b>${esc(r)}</div><button class="cta gh" data-back="${q.s.id}">← К навыку</button>`, q.b.color);
+}
+async function showDaily(){
+const t=today(), set=new Set(S.days), wd=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'], done=set.has(t);
+let w=''; for(let d=t-6; d<=t; d++){ const dt=new Date(d*864e5); w+=`<div>${wd[dt.getUTCDay()]}<i class="${set.has(d)?'f':''} ${d===t?'td':''}">${set.has(d)?'🔥':''}</i></div>`; }
+const bonus=10+Math.min(streak(),10)*2;
+let body;
+if(done){ const txt=(await Store.get(['d_'+t]))['d_'+t]||'';
+body=`<div class="task" style="--c:#40e0a0;white-space:pre-wrap"><b>Сегодняшний отчёт</b>${esc(txt)}</div><button class="cta gh" id="closeS">Закрыть</button>`; }
+else body=`<div class="tmpl"><button data-t="Сделал: ">+ Сделал</button><button data-t="Понял: ">+ Понял</button><button data-t="Завтра: ">+ Завтра</button></div>
+<textarea id="drep" placeholder="Сделал: …\nПонял: …\nЗавтра: …"></textarea><div class="meter" id="dm"><div class="xpb"><i></i></div><span></span></div>
+<button class="cta" id="dsend" disabled>Сдать · +${bonus} XP</button>`;
+openSheet(`<div class="sh"><div class="hexw" style="--c:#40e0a0"><div class="hex"></div><div class="hexin">✍️</div></div><div><h3>Отчёт дня</h3><div class="sub">10 XP + 2 XP за каждый день стрика (до +20)</div></div></div>
+<div class="week">${w}</div>${body}`,'#40e0a0');
+if(done){ $('closeS').onclick=closeSheet; return; }
+meterBind('drep','dm','dsend'); tmplBind('drep');
+$('dsend').onclick=async()=>{
+const before=lvlInfo(totalXP()).L; S.days.push(t); S.days=S.days.slice(-400); S.dxp+=bonus;
+await Promise.all([Store.set('d_'+t,$('drep').value.trim()), save()]);
+closeSheet(); haptic('ok'); toast(`+${bonus} XP · стрик ${streak()} 🔥`); afterXP(before);
+};
+}
+async function submitQuest(id,text){
+const q=QMAP[id], before=lvlInfo(totalXP()).L, lb=skillLevel(q.s);
+S.done[id]=Math.floor(Date.now()/1000);
+await Promise.all([Store.set('r_'+id,text), save()]);
+haptic('ok'); toast(`+${q.xp} XP`);
+const la=skillLevel(q.s);
+if(la>lb) toast(`${q.s.icon} ${q.s.name} → уровень ${['I','II','III'][la-1]}`);
+if(la===3 && branchMax(q.b)) toast(`👑 Ветка «${q.b.name}» покорена!`);
+afterXP(before); showSkill(q.s.id);
+}
+function afterXP(before){
+renderAll();
+const L=lvlInfo(totalXP()).L;
+if(L>before) setTimeout(()=>levelUp(L),600);
+ACH.forEach(a=>{ if(achDone(a) && !S.seen.includes(a.id)){ S.seen.push(a.id); save(); toast(`${a.i} Достижение: ${a.n}`); } });
+}
+/* ===== Тосты и левел-ап ===== */
+const tq=[]; let tBusy=false;
+function toast(t){ tq.push(t); if(!tBusy) nextToast(); }
+function nextToast(){ const t=tq.shift(); if(!t){ tBusy=false; return; } tBusy=true;
+const e=document.createElement('div'); e.className='toast'; e.textContent=t; $('toasts').appendChild(e);
+setTimeout(()=>{ e.classList.add('out'); setTimeout(()=>{ e.remove(); nextToast(); },280); },1500); }
+function levelUp(L){
+$('luN').textContent=L; $('luT').textContent=RANK_ICONS[rankIdx(L)]+' '+titleOf(L); $('lu').classList.add('on'); haptic('ok');
+const cv=$('fx'), cx=cv.getContext('2d'), W=cv.width=innerWidth*devicePixelRatio, H=cv.height=innerHeight*devicePixelRatio;
+const cols=['#ffcf5c','#8b7dff','#d26bff','#40e0a0','#4fc3f7','#fff'];
+const P=[...Array(160)].map(()=>{ const a=Math.random()*Math.PI*2, v=(4+Math.random()*10)*devicePixelRatio;
+return {x:W/2,y:H*.45,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4*devicePixelRatio,s:(3+Math.random()*5)*devicePixelRatio,c:cols[Math.random()*cols.length|0],r:Math.random()*6,life:1}; });
+let fr=0; (function loop(){ cx.clearRect(0,0,W,H); P.forEach(p=>{ p.vy+=.25*devicePixelRatio; p.vx*=.985; p.x+=p.vx; p.y+=p.vy; p.r+=.15; p.life-=.008;
+cx.save(); cx.globalAlpha=Math.max(p.life,0); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle=p.c; cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); cx.restore(); });
+if(++fr<160 && $('lu').classList.contains('on')) requestAnimationFrame(loop); else cx.clearRect(0,0,W,H); })();
+}
+/* ===== ЖУРНАЛ ===== */
+async function renderLog(){
+const keys=(await Store.keys()).filter(k=>(k.startsWith('r_')&&logFilter!=='d')||(k.startsWith('d_')&&logFilter!=='q'));
+if(!keys.length){ $('log').innerHTML=`<div class="empty"><b>📜</b>Тут будет летопись твоего роста. Сдай первый отчёт на экране «Герой».</div>`; return; }
+const vals=await Store.get(keys.slice(-250));
+const items=Object.keys(vals).map(k=>{
+if(k.startsWith('r_')){ const q=QMAP[k.slice(2)]; if(!q||!S.done[q.id]) return null;
+return {ts:S.done[q.id]*1000,c:q.b.color,h:`${q.s.icon} ${q.b.name} · ${q.s.name} · ур. ${['I','II','III'][q.l]}`,t:q.t,xp:q.xp,x:vals[k]}; }
+const d=+k.slice(2); return {ts:d*864e5+12*36e5+new Date().getTimezoneOffset()*6e4,c:'#40e0a0',h:'✍️ Отчёт дня',t:'Ежедневная рефлексия',x:vals[k]};
+}).filter(Boolean).sort((a,b)=>b.ts-a.ts);
+const td=today(); let last='', h='';
+items.forEach(i=>{ const dt=new Date(i.ts), dn=Math.floor((i.ts-dt.getTimezoneOffset()*6e4)/864e5);
+const lab = dn===td?'Сегодня':dn===td-1?'Вчера':dt.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:dt.getFullYear()!==new Date().getFullYear()?'numeric':undefined});
+if(lab!==last){ h+=`<div class="dh">${lab}</div>`; last=lab; }
+h+=`<div class="jr panel clip" style="--c:${i.c}" onclick="this.classList.toggle('clip')"><div class="h"><span style="flex:1">${i.h}</span>${i.xp?`<span class="xpchip" style="--c:${i.c}">+${i.xp}</span>`:''}</div><div class="qt">${esc(i.t)}</div><p>${esc(i.x)}</p></div>`;
+});
+$('log').innerHTML=h||`<div class="empty"><b>🔎</b>Ничего не найдено</div>`;
+}
+/* ===== НАГРАДЫ ===== */
+function renderAwards(){
+const n=ACH.filter(achDone).length; $('achCnt').textContent=n+' из '+ACH.length;
+$('achs').innerHTML=ACH.map(a=>{ const [c,t]=a.p(), ok=c>=t;
+return `<div class="ach panel ${ok?'':'no'}"><div class="ai">${a.i}</div><div style="flex:1;min-width:0"><div class="an">${a.n}</div><div class="ap">${a.d}</div>${ok?'':`<div class="xpb"><i style="width:${Math.min(c/t,1)*100}%"></i></div>`}</div></div>`; }).join('');
+const L=lvlInfo(totalXP()).L, ri=rankIdx(L);
+$('ranks').innerHTML=TITLES.map((t,i)=>`<div style="display:flex;align-items:center;gap:10px;padding:6px 0;${i>ri?'opacity:.35':''}">
+<span style="font-size:18px;width:26px">${RANK_ICONS[i]}</span><b style="flex:1;${i===ri?'color:var(--gold)':''}">${t}</b><span class="muted" style="font-size:12px">ур. ${i*2+1}${i<TITLES.length-1?'–'+(i*2+2):'+'}</span></div>`).join('');
+$('storeInfo').textContent = hasCloud ? '☁️ Прогресс в облаке Telegram: синхронизируется между телефоном и компьютером.' : '💾 Прогресс хранится только в этом браузере. Открой приложение через бота в Telegram, чтобы включить облако.';
+}
+function renderMini(){
+const li=lvlInfo(totalXP());
+$('miniAv').innerHTML=avatarHTML(); $('miniL').textContent='Ур. '+li.L+' · '+titleOf(li.L);
+$('miniX').textContent=li.cur+' / '+li.need+' XP'; $('miniBar').style.width=(li.cur/li.need*100)+'%'; $('miniS').textContent='🔥 '+streak();
+}
+function renderAll(){ renderMini(); renderHome(); renderBranches(); renderTree(); renderAwards(); if(curView==='log') renderLog(); }
+function go(v){
+curView=v; document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+$('mini').style.display = v==='home'?'none':'flex';
+if(v==='log') renderLog(); window.scrollTo(0,0); haptic();
+}
+/* ===== События ===== */
+document.addEventListener('click',e=>{
+const t=e.target.closest('[data-b],[data-s],[data-q],[data-r],[data-back],[data-v],[data-daily],[data-crown],[data-gob],[data-f]'); if(!t) return;
+const d=t.dataset;
+if(d.v) go(d.v);
+else if(d.b){ curBranch=d.b; renderBranches(); renderTree(); haptic(); }
+else if(d.gob){ curBranch=d.gob; renderBranches(); renderTree(); go('tree'); }
+else if(d.s) showSkill(d.s);
+else if(d.q) showQuest(d.q);
+else if(d.r) showReport(d.r);
+else if(d.back) showSkill(d.back);
+else if(d.daily) showDaily();
+else if(d.crown){ const b=BRANCHES.find(x=>x.id===curBranch); toast(branchMax(b)?`👑 Ты — мастер ветки «${b.name}»`:'🏆 Прокачай все 3 навыка ветки до III уровня'); }
+else if(d.f){ logFilter=d.f; document.querySelectorAll('#fchips button').forEach(b=>b.classList.toggle('on',b===t)); renderLog(); }
+});
+$('ov').addEventListener('click',e=>{ if(e.target.id==='ov') closeSheet(); });
+$('lu').addEventListener('click',()=>$('lu').classList.remove('on'));
+$('exportBtn').onclick=async()=>{
+const data=await Store.get(await Store.keys()), txt=JSON.stringify(data);
+try{ await navigator.clipboard.writeText(txt); toast('📋 Бэкап скопирован — сохрани его в «Избранное»'); }
+catch(e){ openSheet(`<div class="sh"><div><h3>Бэкап</h3><div class="sub">Выдели весь текст и скопируй</div></div></div><textarea readonly>${esc(txt)}</textarea>`); }
+};
+$('importBtn').onclick=()=>{
+openSheet(`<div class="sh"><div><h3>Восстановление</h3><div class="sub">Вставь текст бэкапа. Текущий прогресс будет заменён.</div></div></div>
+<textarea id="imp" placeholder='{"state":"..."}'></textarea><button class="cta" id="impGo">Восстановить</button>`);
+$('impGo').onclick=async()=>{ try{ const data=JSON.parse($('imp').value); if(!data.state) throw 0;
+await Store.del(await Store.keys()); for(const k in data) await Store.set(k,data[k]);
+S=Object.assign({done:{},days:[],dxp:0,seen:[]},JSON.parse(data.state)); closeSheet(); renderAll(); toast('✅ Прогресс восстановлен');
+}catch(e){ toast('⚠️ Не похоже на бэкап'); } };
+};
+$('resetBtn').onclick=()=>{
+const doit=async ok=>{ if(!ok) return; await Store.del(await Store.keys()); S={done:{},days:[],dxp:0,seen:[]}; renderAll(); toast('Прогресс сброшен'); };
+if(tg && tg.initData && tg.showConfirm) tg.showConfirm('Удалить весь прогресс и все отчёты? Это нельзя отменить.',doit);
+else doit(confirm('Удалить весь прогресс и все отчёты?'));
+};
+/* ===== Старт ===== */
+(async()=>{
+if(tg){ tg.ready(); tg.expand(); try{ tg.setHeaderColor('#06080e'); tg.setBackgroundColor('#06080e'); tg.setBottomBarColor && tg.setBottomBarColor('#06080e'); }catch(e){}
+try{ tg.disableVerticalSwipes && tg.disableVerticalSwipes(); }catch(e){}
+if(tg.BackButton){ tg.BackButton.onClick(closeSheet);
+new MutationObserver(()=>$('ov').classList.contains('on')?tg.BackButton.show():tg.BackButton.hide()).observe($('ov'),{attributes:true}); } }
+const r=await Store.get(['state']);
+if(r.state){ try{ S=Object.assign(S,JSON.parse(r.state)); }catch(e){} }
+renderAll();
+})();
+</script>
+</body>
+</html>
